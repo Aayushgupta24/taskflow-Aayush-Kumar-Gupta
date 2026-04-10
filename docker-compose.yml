@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: taskflow-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: taskflow
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d taskflow" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: taskflow-backend
+    restart: always
+    ports:
+      - "5001:5001"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/taskflow
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 5001
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:5001
+    container_name: taskflow-frontend
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://localhost:5001 # ✅ UPDATED
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
