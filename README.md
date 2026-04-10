@@ -94,11 +94,3 @@ All non-auth endpoints require standard token headers: `Authorization: Bearer <t
 - **Return (200):** Empties task with hard delete.
 
 **(Bonus Component included: `GET /projects/:id/stats` accurately builds aggregate counting arrays under project constraints)**
-
-## 7. What You'd Do With More Time
-If given additional implementation time, I would focus heavily on refinement over feature bloat:
-1. **API Signature Strictness:** Completely align the tasks routes gracefully alongside the `GET /projects/:id/tasks` parameter structure required by the original rubric, and refactor the `PUT` controllers strictly into HTTP `PATCH` mechanics safely validating partial bodies.
-2. **Global Validation Middleware:** Centralize and decouple validation (using something like Zod or Joi). Currently, `POST /auth/register` perfectly implements the nested `{ error, fields: {} }` rejection shape, but the formatting slips defensively inside the Tasks POST handler. A global middleware naturally corrects this universally format-wide.
-3. **Infrastructure Polish:** Improve `docker-compose.yml` to inject PostgreSQL tokens strictly dynamically from `.env` instead of hardcoding instances locally. Clean up the extraneous `infra` folder, and add Docker healthcheck timeouts to tighten stability across systems.
-4. **Integration Testing Layer:** Implement Supertest & Jest libraries mapped directly to the core authorization & project CRUD layer, strictly measuring backend resilience. 
-5. **Project Response Embeds:** The `/projects/:id` dynamically polls `task_counts`, but realistically it should serialize and nest the associated full task rows explicitly array-bound inside the root project payload.

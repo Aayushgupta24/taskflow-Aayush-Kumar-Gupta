@@ -6,7 +6,7 @@ import { Project, Task, TaskStatus, TaskPriority, ProjectStats, User } from '../
 import { 
   ChevronLeft, Plus, CheckCircle2, Clock, Trash2, Edit3, 
   BarChart3, TrendingUp, CheckCircle, 
-  Users, Calendar, LayoutGrid, List, MessageSquare, MoreHorizontal, User as UserIcon
+  Users, Calendar, LayoutGrid, List, MessageSquare, User as UserIcon
 } from 'lucide-react';
 import { TaskSkeleton } from '../components/Skeleton.js';
 import { Button } from '../components/Button.js';
@@ -231,7 +231,7 @@ const ProjectDetailPage = () => {
               {/* Optional Team Members Display */}
               <div className="flex items-center gap-6 pt-2">
                 <div className="flex -space-x-3">
-                   {users.slice(0, 3).map((u, i) => (
+                   {users.slice(0, 3).map((u) => (
                      <div key={u.id} title={u.name} className={`${getAvatarColor(u.name)} h-9 w-9 rounded-full border-2 border-slate-950 flex items-center justify-center text-xs font-bold text-white shadow-sm`}>
                        {u.name.charAt(0).toUpperCase()}
                      </div>
@@ -587,7 +587,7 @@ const ProjectDetailPage = () => {
                     />
                     <AnimatePresence>
                       {formErrors.title && (
-                        <motion.p initial={{ opacity: 0, h: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="text-rose-400 text-xs mt-2 pl-1 font-medium">{formErrors.title}</motion.p>
+                        <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="text-rose-400 text-xs mt-2 pl-1 font-medium">{formErrors.title}</motion.p>
                       )}
                     </AnimatePresence>
                   </div>
